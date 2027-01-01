@@ -1,0 +1,12 @@
+{
+  "name": "vocab-match-game",
+  "version": "3.0.0",
+  "private": true,
+  "description": "词汇消消乐：单文件同屏配对游戏，内置基础与高中英语词库，含可选词库服务器与预留联机接口",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

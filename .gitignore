@@ -1,0 +1,5 @@
+node_modules/
+__pycache__/
+screenshots/
+data/banks/
+源码/index.html

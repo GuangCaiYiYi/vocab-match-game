@@ -1,0 +1,209 @@
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true">词</span>
+    <div class="brand-copy">
+      <div class="brand-title">词汇消消乐</div>
+      <div class="brand-sub">VOCAB MATCH</div>
+    </div>
+  </div>
+  <nav class="topnav" aria-label="主导航">
+    <button class="navbtn on" id="tabSame" type="button">同屏游戏</button>
+    <button class="navbtn" id="tabLan" type="button">局域网联机<span class="soon">预留</span></button>
+    <button class="navbtn" id="btnBanksTop" type="button">词库</button>
+    <button class="navbtn theme-btn" id="btnTheme" type="button" aria-label="更改强调色" aria-haspopup="true" aria-expanded="false">
+      <span class="theme-swatch" aria-hidden="true"></span>
+      <span class="theme-btn-label">主题</span>
+    </button>
+    <span class="conn-badge" id="connBadge" title="服务器连接状态">检测服务器…</span>
+  </nav>
+  <div class="theme-menu" id="themeMenu" hidden role="menu" aria-label="强调色">
+    <div class="theme-menu-title">强调色</div>
+    <div class="theme-options" id="themeOptions"></div>
+    <label class="theme-custom" for="accentCustom">
+      <span>自定义颜色</span>
+      <input type="color" id="accentCustom" value="#111111">
+    </label>
+    <p class="theme-hint">默认是黑白双色，也可以换成你喜欢的颜色。</p>
+  </div>
+</header>
+
+<main>
+  <section class="setup" id="setup">
+    <header class="intro">
+      <p class="eyebrow">ENGLISH · VOCABULARY</p>
+      <h1 class="title">词汇消消乐</h1>
+      <p class="subtitle">看中文，找英文。配对消除，先清空题板者获胜。</p>
+    </header>
+
+    <div class="setup-card">
+      <div class="bank-bar">
+        <div class="bank-controls">
+          <label class="field-label" for="bankSelect">词库</label>
+          <select id="bankSelect" aria-label="选择词库"></select>
+          <button class="btn-small ghost" id="btnManageBank" type="button">管理词库</button>
+        </div>
+        <div class="bank-info" id="bankInfo">加载中…</div>
+        <div class="scope-bar" id="scopeBar" hidden>
+          <label class="field-label" for="scopeSelect">范围</label>
+          <select id="scopeSelect" aria-label="选择高中英语词库范围"></select>
+        </div>
+      </div>
+
+      <div class="setup-grid">
+        <section class="setup-section">
+          <div class="section-head">
+            <span class="section-kicker">Players</span>
+            <h2>人数与玩家</h2>
+          </div>
+          <div class="mode-bar" id="modeBar"></div>
+          <div class="board-setup" id="boardSetup"></div>
+        </section>
+
+        <div class="setup-side">
+          <section class="setup-section">
+            <div class="section-head">
+              <span class="section-kicker">Level</span>
+              <h2>难度</h2>
+            </div>
+            <div class="opts-row" id="levelRow"></div>
+            <div class="hint-line" id="levelHint" hidden></div>
+          </section>
+
+          <section class="setup-section">
+            <div class="section-head">
+              <span class="section-kicker">Pairs</span>
+              <h2>每块题板对数</h2>
+            </div>
+            <div class="opts-row" id="sizeRow"></div>
+          </section>
+        </div>
+      </div>
+
+      <div class="start-row">
+        <button class="btn-big" id="btnStart" type="button" disabled>加载词库…</button>
+      </div>
+      <div class="setup-hints">
+        <p>先点中文释义，再点对应英文单词；配对成功两张卡消失，先清空题板者获胜。</p>
+        <p>支持最多 10 指同时触控，电脑用鼠标即可。基础词库与高中英语词库已内置。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="lan-view" id="lanView" hidden>
+    <div class="lan-card">
+      <p class="eyebrow">LOCAL NETWORK</p>
+      <div class="lan-head">
+        <h2>局域网联机</h2>
+        <span class="pill">准备中</span>
+      </div>
+      <p class="lan-lead">同屏游戏现在就可以玩。跨设备的建房、开局同步和实时结算还在准备中；接口和协议已经预留。</p>
+      <div class="lan-steps">
+        <span>建房</span>
+        <span>加入</span>
+        <span>同步开局</span>
+        <span>同步进度</span>
+        <span>结算</span>
+      </div>
+      <div class="lan-status" id="lanStatus">状态检查中…</div>
+      <details class="lan-dev">
+        <summary>开发者与服务器信息</summary>
+        <ul class="lan-notes">
+          <li>客户端接口：<code>window.VocabNet</code>、<code>window.VocabBus</code>、<code>window.VocabGame</code>。</li>
+          <li>服务端：<code>/api/health</code> 的 <code>capabilities.rooms</code> 当前为 <code>false</code>；<code>/api/rooms*</code> 返回 501。</li>
+          <li>消息字段、建房/加入/同步/结束流程和适配器示例见《联机接口协议.md》。</li>
+        </ul>
+      </details>
+      <p class="lan-foot">在 GitHub Pages 上只能使用静态功能；跨设备联机需要把 server.js 部署到支持 Node 的服务器。</p>
+    </div>
+  </section>
+
+  <section class="arena" id="arena" aria-label="同屏游戏">
+    <div class="hud">
+      <div class="hud-title">同屏游戏 · <b id="modeName">--</b></div>
+      <div class="hud-meta">
+        <span class="hud-bank-wrap">词库 <b id="hudBank">--</b> · </span>
+        <span>剩余 <b id="remain">0</b> 对</span>
+        <span class="hud-sep">·</span>
+        <span>用时 <b id="clock">0</b> 秒</span>
+      </div>
+      <div class="hud-actions">
+        <button class="hud-btn" id="btnFull" type="button">全屏</button>
+        <button class="hud-btn" id="btnQuitArena" type="button">退出</button>
+      </div>
+    </div>
+    <div class="boards" id="boards"></div>
+  </section>
+</main>
+
+<div class="result" id="result" role="dialog" aria-modal="true" aria-labelledby="resTitle">
+  <div class="panel">
+    <p class="eyebrow">ROUND COMPLETE</p>
+    <h2 id="resTitle">本局结束</h2>
+    <div class="res-body" id="resText"></div>
+    <div class="panel-actions">
+      <button class="btn-big compact" id="btnAgain" type="button">再来一局</button>
+      <button class="btn-small ghost" id="btnSet" type="button">返回设置</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="bankModal" hidden role="dialog" aria-modal="true" aria-labelledby="bankModalTitle">
+  <div class="sheet" role="document">
+    <div class="sheet-head">
+      <div>
+        <p class="eyebrow">WORD BANKS</p>
+        <h3 id="bankModalTitle">词库管理</h3>
+      </div>
+      <button class="icon-btn" id="btnCloseBankModal" type="button" aria-label="关闭">✕</button>
+    </div>
+    <div class="sheet-body">
+      <div class="bank-toolbar">
+        <button class="btn-small primary" id="btnUploadBank" type="button">上传词库</button>
+        <button class="btn-small ghost" id="btnRefreshBanks" type="button">刷新服务器词库</button>
+        <span class="toolbar-tip">JSON / CSV / TXT，自动识别 UTF-8、GBK</span>
+      </div>
+      <div class="store-note" id="storeNote"></div>
+      <div class="bank-list" id="bankList"></div>
+      <details class="format-help">
+        <summary>导入格式说明 / 字段</summary>
+        <div class="format-body">
+          <p><b>JSON</b>：数组，例如 <code>[{"word":"apple","answer":"苹果","level":"简单"}]</code>；也支持 <code>{"words":[...]}</code> 或 <code>{"apple":"苹果"}</code>。</p>
+          <p><b>CSV / TSV / TXT</b>：带表头时可用 <code>word,answer,level,pos,ipa</code>，或中文字段 <code>单词,释义,难度,词性,音标</code>；无表头时第 1 列单词、第 2 列释义、第 3 列难度（可选）。</p>
+          <p>TXT 也支持 <code>apple = 苹果</code>、<code>apple:苹果</code>、<code>apple 苹果</code> 等一行一对的写法。难度只支持 简单 / 中等 / 困难，未填写按「全部」处理。</p>
+        </div>
+      </details>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="importModal" hidden role="dialog" aria-modal="true" aria-labelledby="importTitle">
+  <div class="sheet narrow" role="document">
+    <div class="sheet-head">
+      <div>
+        <p class="eyebrow">IMPORT WORDS</p>
+        <h3 id="importTitle">导入词库</h3>
+      </div>
+      <button class="icon-btn" id="btnCloseImport" type="button" aria-label="关闭">✕</button>
+    </div>
+    <div class="sheet-body">
+      <div class="import-info" id="importInfo"></div>
+      <label class="form-row" for="importName">词库名称
+        <input id="importName" type="text" maxlength="60" autocomplete="off">
+      </label>
+      <label class="check-row" id="importShareRow" hidden>
+        <input type="checkbox" id="importShare" checked>
+        <span>同时上传到服务器，供同一服务器上的其他设备选择</span>
+      </label>
+      <div class="err-box" id="importError" hidden></div>
+      <div class="sample-box" id="importSample"></div>
+      <div class="sheet-actions">
+        <button class="btn-small ghost" id="btnImportCancel" type="button">取消</button>
+        <button class="btn-big compact" id="btnImportConfirm" type="button">保存并使用</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<input type="file" id="fileInput" accept=".json,.csv,.txt,.tsv,.tab,application/json,text/csv,text/plain,text/tab-separated-values" hidden>
+<noscript>需要启用 JavaScript 才能运行本游戏。</noscript>
