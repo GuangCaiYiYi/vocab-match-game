@@ -8,7 +8,7 @@
   </div>
   <nav class="topnav" aria-label="主导航">
     <button class="navbtn on" id="tabSame" type="button">同屏游戏</button>
-    <button class="navbtn" id="tabLan" type="button">局域网联机<span class="soon">预留</span></button>
+    <a class="navbtn" id="tabLan" href="https://word.589155.xyz/online/">联机对战</a>
     <button class="navbtn" id="btnBanksTop" type="button">词库</button>
     <button class="navbtn theme-btn" id="btnTheme" type="button" aria-label="更改强调色" aria-haspopup="true" aria-expanded="false">
       <span class="theme-swatch" aria-hidden="true"></span>
@@ -86,34 +86,6 @@
         <p>先点中文释义，再点对应英文单词；配对成功两张卡消失，先清空题板者获胜。</p>
         <p>支持最多 10 指同时触控，电脑用鼠标即可。基础词库与高中英语词库已内置。</p>
       </div>
-    </div>
-  </section>
-
-  <section class="lan-view" id="lanView" hidden>
-    <div class="lan-card">
-      <p class="eyebrow">LOCAL NETWORK</p>
-      <div class="lan-head">
-        <h2>局域网联机</h2>
-        <span class="pill">准备中</span>
-      </div>
-      <p class="lan-lead">同屏游戏现在就可以玩。跨设备的建房、开局同步和实时结算还在准备中；接口和协议已经预留。</p>
-      <div class="lan-steps">
-        <span>建房</span>
-        <span>加入</span>
-        <span>同步开局</span>
-        <span>同步进度</span>
-        <span>结算</span>
-      </div>
-      <div class="lan-status" id="lanStatus">状态检查中…</div>
-      <details class="lan-dev">
-        <summary>开发者与服务器信息</summary>
-        <ul class="lan-notes">
-          <li>客户端接口：<code>window.VocabNet</code>、<code>window.VocabBus</code>、<code>window.VocabGame</code>。</li>
-          <li>服务端：<code>/api/health</code> 的 <code>capabilities.rooms</code> 当前为 <code>false</code>；<code>/api/rooms*</code> 返回 501。</li>
-          <li>消息字段、建房/加入/同步/结束流程和适配器示例见《联机接口协议.md》。</li>
-        </ul>
-      </details>
-      <p class="lan-foot">在 GitHub Pages 上只能使用静态功能；跨设备联机需要把 server.js 部署到支持 Node 的服务器。</p>
     </div>
   </section>
 

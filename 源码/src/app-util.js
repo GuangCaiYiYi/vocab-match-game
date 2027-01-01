@@ -293,6 +293,11 @@ const Api = {
     try {
       const health = await this.request('health', { timeout: 2500 });
       this.health = health;
+      if (!health || !health.capabilities || health.capabilities.wordBanks !== true) {
+        this.lastError = '当前站点没有词库服务器接口';
+        this.online = false;
+        return false;
+      }
       this.online = true;
       return true;
     } catch (err) {

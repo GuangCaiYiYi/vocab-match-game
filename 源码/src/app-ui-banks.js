@@ -18,19 +18,14 @@ function toast(message, kind, ms) {
 function showView(view) {
   const arena = byId('arena');
   const setup = byId('setup');
-  const lan = byId('lanView');
   const isArena = view === 'arena';
   arena.classList.toggle('show', isArena);
   setup.hidden = view !== 'setup';
-  lan.hidden = view !== 'lan';
   document.body.classList.toggle('in-arena', isArena);
   if (isArena) setThemeMenu(false);
   if (!isArena) hideResult();
   const tabSame = byId('tabSame');
-  const tabLan = byId('tabLan');
   if (tabSame) tabSame.classList.toggle('on', view === 'setup');
-  if (tabLan) tabLan.classList.toggle('on', view === 'lan');
-  if (view === 'lan') updateLanStatus();
   if (view === 'setup') updateStartButton();
 }
 

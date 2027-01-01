@@ -271,10 +271,6 @@ function bindUiEvents() {
     if (byId('arena').classList.contains('show')) return;
     showView('setup');
   });
-  byId('tabLan').addEventListener('click', function () {
-    if (byId('arena').classList.contains('show')) return;
-    showView('lan');
-  });
   byId('btnBanksTop').addEventListener('click', openBankModal);
   byId('btnManageBank').addEventListener('click', openBankModal);
   byId('bankSelect').addEventListener('change', handleBankSelectChange);
