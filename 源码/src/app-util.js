@@ -5,6 +5,7 @@ const APP_VERSION = '3.0.0';
 const Core = window.VocabCore;
 const RAW_WORDS = window.VOCAB_WORDS || [];
 const HIGH_SCHOOL_DATA = window.VOCAB_HIGH_SCHOOL || null;
+const JUNIOR_HIGH_DATA = window.VOCAB_JUNIOR_HIGH || null;
 
 const MODES = [
   { id: 1, n: '单人练习' },
@@ -18,6 +19,7 @@ const SIZES = [5, 8, 12];
 const MAX_PLAYERS = 10;
 const BUILTIN_BANK_ID = 'builtin';
 const HIGH_SCHOOL_BANK_ID = 'builtin-hs';
+const JUNIOR_HIGH_BANK_ID = 'builtin-junior';
 const CFG_KEY = 'vocabking.config.v2';
 const ACTIVE_BANK_KEY = 'vocabking.activeBank.v2';
 const HS_SCOPE_KEY = 'vocabking.hsScope.v1';
@@ -344,6 +346,7 @@ const BankDB = (function () {
   function validRecord(rec) {
     return !!(rec && typeof rec.id === 'string' && rec.id.length <= 200 &&
       rec.id !== BUILTIN_BANK_ID && rec.id !== HIGH_SCHOOL_BANK_ID &&
+      rec.id !== JUNIOR_HIGH_BANK_ID &&
       typeof rec.name === 'string' && Array.isArray(rec.words) && rec.words.length > 0);
   }
   function setFromArray(arr) {

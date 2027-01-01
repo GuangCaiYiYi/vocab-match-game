@@ -1,9 +1,10 @@
 /* ============================================================
- * 2. 词库管理：基础词库、高中英语词库、本机词库、服务器共享词库
+ * 2. 词库管理：基础词库、初中英语词库、高中英语词库、本机词库、服务器共享词库
  * ============================================================ */
 const BankManager = {
   builtin: null,
   highSchool: null,
+  juniorHigh: null,
   scopeByBank: {},
   locals: [],
   remote: [],
@@ -104,11 +105,26 @@ const BankManager = {
     const savedScope = LS.get(HS_SCOPE_KEY);
     BankManager.scopeByBank[HIGH_SCHOOL_BANK_ID] = (savedScope && scopesById[savedScope]) ? savedScope : 'all';
   }
+
+  if (JUNIOR_HIGH_DATA && Array.isArray(JUNIOR_HIGH_DATA.words)) {
+    const juniorWords = Core.normalizeWordInput(JUNIOR_HIGH_DATA.words).words;
+    BankManager.juniorHigh = {
+      id: JUNIOR_HIGH_BANK_ID,
+      name: sanitizeName(JUNIOR_HIGH_DATA.name, 60) || '人教版初中英语（2024新课标）基础词库',
+      source: 'builtin',
+      serverId: null,
+      words: juniorWords,
+      count: juniorWords.length,
+      levels: Core.summarizeLevels(juniorWords),
+      createdAt: 0,
+      updatedAt: 0
+    };
+  }
 })();
 
 function sanitizeStoredRecord(rec) {
   if (!rec || typeof rec !== 'object') return null;
-  if (typeof rec.id !== 'string' || !rec.id || rec.id === BUILTIN_BANK_ID || rec.id === HIGH_SCHOOL_BANK_ID) return null;
+  if (typeof rec.id !== 'string' || !rec.id || rec.id === BUILTIN_BANK_ID || rec.id === HIGH_SCHOOL_BANK_ID || rec.id === JUNIOR_HIGH_BANK_ID) return null;
   if (!Array.isArray(rec.words) || !rec.words.length) return null;
   const normalized = Core.normalizeWordInput(rec.words);
   if (!normalized.words.length) return null;
@@ -182,7 +198,8 @@ BankManager.initLocal = function () {
     this.locals.sort(function (a, b) { return (b.updatedAt || 0) - (a.updatedAt || 0); });
     const saved = LS.get(ACTIVE_BANK_KEY);
     const savedIsBuiltin = saved === BUILTIN_BANK_ID ||
-      (!!this.highSchool && saved === HIGH_SCHOOL_BANK_ID);
+      (!!this.highSchool && saved === HIGH_SCHOOL_BANK_ID) ||
+      (!!this.juniorHigh && saved === JUNIOR_HIGH_BANK_ID);
     if (savedIsBuiltin || this.locals.some(function (r) { return r.id === saved; })) {
       this.activeId = saved;
     } else {
@@ -221,6 +238,7 @@ BankManager.getHighSchoolActiveBank = function () {
 BankManager.getActiveBank = function () {
   if (this.activeId === BUILTIN_BANK_ID) return this.builtin;
   if (this.activeId === HIGH_SCHOOL_BANK_ID && this.highSchool) return this.getHighSchoolActiveBank();
+  if (this.activeId === JUNIOR_HIGH_BANK_ID && this.juniorHigh) return this.juniorHigh;
   const found = this.locals.find(function (r) { return r.id === this.activeId; }, this);
   if (found) return found;
   this.activeId = BUILTIN_BANK_ID;
@@ -246,6 +264,7 @@ BankManager.setScope = function (scopeId) {
 
 BankManager.getDescriptors = function () {
   const list = [descriptorForRecord(this.builtin)];
+  if (this.juniorHigh) list.push(descriptorForRecord(this.juniorHigh));
   if (this.highSchool) list.push(descriptorForRecord(this.highSchool));
   const localServerIds = new Set();
   for (const rec of this.locals) {

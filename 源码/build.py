@@ -49,6 +49,7 @@ def main() -> int:
         out_path = pathlib.Path(sys.argv[index + 1]).resolve()
     words = json.loads((DATA / "words.json").read_text(encoding="utf-8"))
     high_school = json.loads((DATA / "highschool.json").read_text(encoding="utf-8"))
+    junior_high = json.loads((DATA / "juniorhigh.json").read_text(encoding="utf-8"))
     css = read("styles.css")
     body = read("body.html")
     core = read("core.js")
@@ -80,6 +81,7 @@ def main() -> int:
 <script>
 window.VOCAB_WORDS = {words};
 window.VOCAB_HIGH_SCHOOL = {high_school};
+window.VOCAB_JUNIOR_HIGH = {junior_high};
 </script>
 <script>
 {core}
@@ -98,6 +100,7 @@ window.VOCAB_HIGH_SCHOOL = {high_school};
         body=body,
         words=inline_json(words),
         high_school=inline_json(high_school),
+        junior_high=inline_json(junior_high),
         core=core,
         app=app,
     )
@@ -109,10 +112,11 @@ window.VOCAB_HIGH_SCHOOL = {high_school};
     out_path.write_text(html, encoding="utf-8")
     high_units = sum(len(b.get("units", [])) for b in high_school.get("books", []))
     high_words = sum(len(u.get("words", [])) for b in high_school.get("books", []) for u in b.get("units", []))
+    junior_words = len(junior_high.get("words", []))
     print(
         f"built {out_path} ({out_path.stat().st_size} bytes, "
         f"{len(words)} base words, {len(high_school.get('books', []))} high-school books / "
-        f"{high_units} units / {high_words} rows)"
+        f"{high_units} units / {high_words} rows, {junior_words} junior-high words)"
     )
     return 0
 
